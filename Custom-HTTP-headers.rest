@@ -82,3 +82,9 @@ To test that your chosen header is properly set you can send a test query agains
 
 NB: install their CA cert or your own for transparent TLS MITM.
 
+On a Debian-like system like Kali the steps would be:
+
+.. code:: bash
+
+   sudo cp ~/.mitmproxy/mitmproxy-ca-cert.pem /usr/local/share/ca-certificates/mitmproxy-ca-cert.crt
+   sudo update-ca-certificates
