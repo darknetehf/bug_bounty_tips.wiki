@@ -52,3 +52,21 @@ Finally you need to click on the ``Enable Script`` icon to enable this script.
      - .. image:: images/zap-enable-script.png
           :align: left
           :alt: Enable scripting
+
+Proxy
+-----
+
+Some applications do not have a convenient way of adding HTTP headers, so you can rely on a **proxy** instead. Below are some configuration options.
+
+mitmproxy
+~~~~~~~~~
+
+mitmproxy is included in **Kali** and can be used to add or rewrite HTTP headers automatically.
+
+Open a terminal window and run this one-liner:
+
+.. code:: bash
+
+   mitmdump  --flow-detail=2 --listen-port=8080 --modify-headers "/~q/X-BugBounty/your own value goes here"
+
+Then proxify your requests to ``127.0.0.1:8080`` or whatever port you choose.
