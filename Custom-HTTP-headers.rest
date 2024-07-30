@@ -25,6 +25,30 @@ Use the ``--headers`` CLI option eg:
 
    wpscan --url https://example.com/ --enumerate u --headers 'X-BugBounty: your own value goes here'
 
+Burp
+~~~~
+
+Option 1: use global settings
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Go to menu ``Burp/Settings``. In section ``Session handling rules`` there should already be a rule present, named ``Use cookies from Burp's cookie jar``. Click the ``Add`` button to create a new rule as per screenshots below. Give your new rule a meaningful name, then in ``Rule actions`` click the ``Add`` button. Enter the name for the HTTP header and the value you want. Click OK to go back to the previous screen. Pay attention to the ``Scope`` tab. If you want to test the header in the proxified browser launched unuder Burp you should then tick the ``Proxy (use with caution)`` checkbox.
+
+.. list-table:: ZAP screenshots
+   :class: borderless
+
+   * - .. image:: images/burp-settings.png
+          :align: left
+          :alt: Burp settings
+     - .. image:: images/burp-rule-editor.png
+          :align: left
+          :alt: Burp rule editor
+     - .. image:: images/burp-add-header.png
+          :align: left
+          :alt: Add new header
+     - .. image:: images/burp-rule-scope.png
+          :align: left
+          :alt: Set rule scope
+
 ZAP (zaproxy)
 ~~~~~~~~~~~~~
 
