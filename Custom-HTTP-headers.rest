@@ -1,2 +1,54 @@
 Custom HTTP headers
 ===================
+
+.. contents:: Table of Contents
+
+Introduction
+------------
+
+This page explains how to set up (or override) a **custom HTTP header** in different testing applications. You may for example need to spoof a User-Agent string, or set additional headers. For instance, several bug bounty programs require the use of a custom HTTP header (eg. ``X-Bug-Bounty:HackerOne-<username>``) to identify your probes.
+
+Applications
+------------
+
+ZAP (zaproxy)
+~~~~~~~~~~~~~
+
+Option 1: use global settings
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This is a system-wide option that will apply to *all* outgoing HTTP requests.
+
+Go to menu ``Tools/Options`` and scroll down to ``Replacer``. Click the ``Add`` button, a new window will appear. In combo box, select: ``Request header (will add if not present)``. Fill out ``Description``, ``Match string`` and ``Replacement string`` as shown in the screenshots below. Tick the checkbox ``Enabled`` to activate the rule.
+
+.. list-table:: ZAP screenshots
+   :class: borderless
+
+   * - .. image:: images/zap-replacer.png
+          :align: left
+          :alt: ZAP replacer menu
+     - .. image:: images/zap-new-header.png
+          :align: left
+          :alt: Define a new custom header
+
+
+Option 2: use scripting
+^^^^^^^^^^^^^^^^^^^^^^^
+
+You can use **Python** or **JS** programming to alter your requests on the fly. Here is an example that shows how to set headers programmatically in Python.
+To the right of the ``Sites`` tab there is an icon with a plus sign. Click on it to reveal the ``Scripts`` tab. Scroll down to ``HTTP Sender`` and unfold the section. There is a script ``add_header_request.py``. It is recommended that you work on a **copy** of that script. Right click on it and select ``Duplicate script``. In the editing window to the right you can add the headers you want to be sent along with your outgoing requests.
+
+Finally you need to click on the ``Enable Script`` icon to enable this script.
+
+.. list-table:: ZAP screenshots
+   :class: borderless
+
+   * - .. image:: images/zap-show-scripting.png
+          :align: left
+          :alt: Show scripting
+     - .. image:: images/zap-http-sender.png
+          :align: left
+          :alt: HTTP sender section
+     - .. image:: images/zap-enable-script.png
+          :align: left
+          :alt: Enable scripting
