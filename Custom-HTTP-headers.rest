@@ -14,7 +14,11 @@ Applications
 Nikto
 ~~~~~
 
-Nikto does not have a CLI option for that, use a **proxy** instead. See The **Proxy** section below.
+Nikto does not have a CLI option for that, use a **proxy** instead. See The **Proxy** section below. Then you can proxify Nikto as follows:
+
+.. code:: bash
+
+   nikto -h "http://example.com" -useproxy "http://127.0.0.1:8080"
 
 WPscan
 ~~~~~~
