@@ -20,6 +20,16 @@ Nikto does not have a CLI option for that, use a **proxy** instead. See The **Pr
 
    nikto -h "http://example.com" -useproxy "http://127.0.0.1:8080"
 
+SQLmap
+~~~~~~
+
+Use the ``--headers`` CLI option eg with a random user agent string:
+
+.. code:: bash
+
+   sqlmap --headers="X-BugBounty: your own value goes here" --random-agent -u "https://example.com/"
+
+
 WPscan
 ~~~~~~
 
