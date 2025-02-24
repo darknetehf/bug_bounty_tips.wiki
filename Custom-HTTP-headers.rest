@@ -123,6 +123,9 @@ Open a terminal window and run this one-liner:
 
 Then proxify your requests to ``127.0.0.1:8080`` or whatever port you choose.
 
+Running as socks5: use the ``--mode socks5`` option.
+
+
 Testing
 -------
 
