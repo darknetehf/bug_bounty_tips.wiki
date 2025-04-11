@@ -118,6 +118,53 @@ Finally you need to click on the ``Enable Script`` icon to enable this script.
           :align: left
           :alt: Enable scripting
 
+Selenium
+~~~~~~~~
+
+Selenium does not provide a straightforward way of setting custom headers. The most convenient method is to use a dedicated **plugin** that will set the headers for you automatically.
+The screenshot belows shows an example using the "Modify Header Value (HTTP Headers)" plugin, but other plugins are equally suitable.
+
+.. image:: images/modify-headers-plugin.png
+  :align: center
+  :alt: "Modify Header Value (HTTP Headers)" plugin
+
+Firefox
+^^^^^^^
+
+The recommended approach is to create a separate user **profile** for automated requests, install all necessary plugins, and reuse that profile.
+
+To create a new profile, either start Firefox with `-p` option, or you can also execute `about:profiles` in the browser bar to create a new profile. Take note of the `Root Directory` as shown in the screenshot below.
+
+.. image:: images/bug-bounty-profile-firefox.png
+  :align: center
+  :alt: New Firefox profile
+
+Depending on your OS, some additional middleware like Geko driver may be required.
+Below is some Python code, that can be used to verify that the desired headers are being sent:
+
+.. code-block:: python
+
+    from selenium import webdriver
+    from selenium.webdriver.firefox.options import Options
+    
+    url = "https://httpbin.org/headers"
+    
+    # path to the Firefox profile that contains plugin to custom header
+    profile_path = "/home/user/.mozilla/firefox/xxxxxx.bug_bounty/"
+    
+    options = Options()
+    options.add_argument("-profile")
+    options.add_argument(profile_path)
+    driver = webdriver.Firefox(options=options)
+    
+    driver.get(url)
+
+
+Chrome
+^^^^^^
+
+TODO
+
 Proxy
 -----
 
