@@ -32,7 +32,7 @@ Nikto does not have a CLI option for that. See below for options.
 Option 1: proxy
 ^^^^^^^^^^^^^^^
 
-Nikto does not have a CLI option for that, use a **proxy** instead. See The **Proxy** section below. Then you can proxify Nikto as follows:
+Use a **proxy** to add custom headers to outgoing requests. See The **Proxy** section below. Then you can proxify Nikto as follows:
 
 .. code:: bash
 
