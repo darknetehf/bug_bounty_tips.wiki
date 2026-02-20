@@ -27,11 +27,28 @@ Then run hydra normally.
 Nikto
 ~~~~~
 
+Nikto does not have a CLI option for that. See below for options.
+
+Option 1: proxy
+^^^^^^^^^^^^^^^
+
 Nikto does not have a CLI option for that, use a **proxy** instead. See The **Proxy** section below. Then you can proxify Nikto as follows:
 
 .. code:: bash
 
    nikto -h "http://example.com" -useproxy "http://127.0.0.1:8080"
+
+Option 2: reusing the User-Agent string
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Use string concatenation to pad the User-Agent string with your own headers:
+
+.. code:: bash
+
+   nl=$'\n'
+   cr=$'\r'
+   myheader="Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0${cr}${nl}X-Your_header: your_value"
+   nikto -host ... -useragent "$myheader"
 
 SQLmap
 ~~~~~~
